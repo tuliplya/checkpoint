@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Страница курсовой работы сайта Checkpoint.">
+    <meta name="description" content="Курсовая работа: игра Dear Stylist.">
     <title>Курсовая — Checkpoint</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
@@ -11,16 +11,16 @@
 <body>
     <header class="site-header" id="top">
         <div class="container site-header__inner">
-            <a class="logo" href="index.html" aria-label="Checkpoint — на главную">
-                <span class="logo__flag" aria-hidden="true">
+            <a class="logo" href="index.html">
+                <span class="logo__flag">
                     <span class="logo__hill logo__hill--back"></span>
                     <span class="logo__hill"></span>
                 </span>
                 <span class="logo__text">Checkpoint</span>
             </a>
-            <nav class="nav" aria-label="Основное меню">
-                <input class="nav__toggle" type="checkbox" id="nav-toggle" aria-label="Меню" aria-controls="nav-list">
-                <label class="nav__burger" for="nav-toggle" aria-hidden="true"><span></span></label>
+            <nav class="nav">
+                <input class="nav__toggle" type="checkbox" id="nav-toggle">
+                <label class="nav__burger" for="nav-toggle"><span></span></label>
                 <ul class="nav__list" id="nav-list">
                     <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
                     <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог</a></li>
@@ -32,7 +32,7 @@
                         </ul>
                     </li>
                     <li class="nav__item"><a class="nav__link" href="tasks/index.html">Задания</a></li>
-                    <li class="nav__item"><a class="nav__link is-active" href="coursework.html" aria-current="page">Курсовая</a></li>
+                    <li class="nav__item"><a class="nav__link is-active" href="coursework.html">Курсовая</a></li>
                 </ul>
             </nav>
         </div>
@@ -45,7 +45,16 @@
         </div>
 
         <section class="section container">
-            <div class="notice"><strong>Раздел в работе.</strong> Содержимое появится после утверждения требований к курсовой.</div>
+            <ul class="task-list">
+                <li class="task-card">
+                    <img class="task-card__img" src="Game_Gruzkova_DearStylist/assets/logo/logo.png" alt="Логотип игры Dear Stylist" width="150" height="100">
+                    <div class="task-card__body">
+                        <h3>Dear Stylist</h3>
+                        <p>Игра «Куклы»: подберите образ по письму клиентки, повторите эскиз по памяти и соберите наряд с движущегося рейла. Три главы, рейтинг игроков и мастерская, где можно нарисовать свою одежду.</p>
+                    </div>
+                    <a class="btn btn--small" href="Game_Gruzkova_DearStylist/index.html">Играть</a>
+                </li>
+            </ul>
             <div class="links">
                 <a class="link-card" href="tasks/index.html">
                     <h3>Задания</h3>
@@ -71,6 +80,6 @@
             </ul>
         </div>
     </footer>
-    <a class="to-top" href="#top" aria-label="Наверх"></a>
+    <a class="to-top" href="#top"></a>
 </body>
 </html>
