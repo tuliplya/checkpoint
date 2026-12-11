@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dear Stylist — игра</title>
+  <link rel="icon" href="assets/logo/logo.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="page-game">
+  <header class="hud">
+    <button class="btn icon-btn" id="btnMenu" title="В меню"></button>
+    <div class="title" id="title"></div>
+    <div class="medals" id="medals"></div>
+    <span class="demo-badge hidden" id="demoBadge">Демо · без сохранения</span>
+    <div class="spacer"></div>
+    <button class="btn small hidden" id="btnHint">Подсказка</button>
+    <div class="score">Баллы: <b id="score">0</b></div>
+    <div class="timer" id="timer">
+      <div class="bar">
+        <div class="fill" id="timerFill"></div>
+      </div>
+      <span class="num" id="timerNum">0</span>
+    </div>
+    <button class="btn icon-btn" id="btnHelp" title="Справка (F1)"></button>
+    <button class="btn icon-btn" id="btnPause" title="Пауза (Esc)"></button>
+  </header>
+  <main class="field" id="field">
+    <aside class="side" id="left"></aside>
+    <section class="center" id="center"></section>
+    <aside class="side panel" id="right"></aside>
+  </main>
+  <section class="rail-wrap hidden" id="bottom"></section>
+
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/texts.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/profile.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/rules.js"></script>
+  <script src="js/core/timer.js"></script>
+  <script src="js/core/generator.js"></script>
+  <script src="js/core/dressup.js"></script>
+  <script src="js/levels/level1.js"></script>
+  <script src="js/levels/level2.js"></script>
+  <script src="js/levels/level3.js"></script>
+  <script src="js/pages/game.js"></script>
+</body>
+</html>

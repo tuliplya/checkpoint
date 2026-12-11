@@ -1,0 +1,102 @@
+/* ===== Рейтинг ===== */
+body.page-rating {
+  --page-bg: url(../assets/backgrounds/pages/bg-menu.webp);
+}
+
+.rating-wrap {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 16px 40px;
+  animation: popIn .4s ease;
+}
+
+.rating-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+table.rating {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 14.5px;
+}
+
+table.rating th {
+  font-family: var(--f-title);
+  color: var(--rose-dark);
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 3px double var(--gold);
+}
+
+table.rating td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(196, 134, 152, .3);
+}
+
+table.rating td.n {
+  text-align: center;
+  width: 54px;
+  font-weight: 700;
+}
+
+table.rating th.r, table.rating td.r {
+  text-align: right;
+}
+
+table.rating tr {
+  animation: fadeIn .4s ease both;
+}
+
+table.rating tr.me td {
+  background: var(--rose-light);
+  font-weight: 600;
+}
+
+.place {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 13px;
+}
+
+.place.p1 {
+  background: radial-gradient(circle at 35% 35%, #F9E7B5, #C9A030);
+}
+
+.place.p2 {
+  background: radial-gradient(circle at 35% 35%, #F1F1F4, #9EA2AC);
+}
+
+.place.p3 {
+  background: radial-gradient(circle at 35% 35%, #F2D2B8, #B07A4E);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px 0;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  table.rating .opt {
+    display: none;
+  }
+
+  .rating-wrap {
+    margin: 14px 8px;
+    padding: 14px 12px 24px;
+  }
+
+  .rating-head h1 {
+    font-size: 26px;
+  }
+}

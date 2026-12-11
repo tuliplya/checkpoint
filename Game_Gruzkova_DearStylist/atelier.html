@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dear Stylist — мастерская</title>
+  <link rel="icon" href="assets/logo/logo.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/atelier.css">
+</head>
+<body class="page-atelier">
+  <header class="topbar" id="topbar"></header>
+  <main class="at-wrap">
+    <div class="at-tabs">
+      <h1>Мастерская</h1>
+      <button class="btn small primary" data-tab="dress">Одевание</button>
+      <button class="btn small" data-tab="draw">Рисование одежды</button>
+    </div>
+    <section id="tab-dress"></section>
+    <section id="tab-draw" class="hidden"></section>
+  </main>
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/data/texts.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/profile.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/rules.js"></script>
+  <script src="js/core/dressup.js"></script>
+  <script src="js/levels/level1.js"></script>
+  <script src="js/pages/atelier.js"></script>
+</body>
+</html>

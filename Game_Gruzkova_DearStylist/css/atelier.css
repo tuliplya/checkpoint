@@ -1,0 +1,437 @@
+/* ===== Мастерская ===== */
+body.page-atelier {
+  --page-bg: url(../assets/backgrounds/pages/bg-menu.webp);
+}
+
+.at-wrap {
+  max-width: 1320px;
+  margin: 14px auto;
+  padding: 0 16px 30px;
+}
+
+.at-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.at-tabs h1 {
+  margin: 0 14px 0 0;
+  font-size: 30px;
+}
+
+.at-grid {
+  display: grid;
+  grid-template-columns: 250px auto minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.at-grid .stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.at-grid .doll-stage {
+  height: min(74vh, 640px);
+}
+
+.dolls-pick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dolls-pick button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.dolls-pick button.active {
+  border-color: var(--rose);
+  transform: scale(1.08);
+}
+
+.dolls-pick .ava {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.filters label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.filters select {
+  font-size: 14px;
+  padding: 6px 8px;
+}
+
+.season-warn {
+  font-size: 13px;
+  color: #8A6414;
+  background: #FBEFD5;
+  border: 1px solid #EBD39E;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.stage-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.coll-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.at-right {
+  height: min(80vh, 700px);
+  display: flex;
+  flex-direction: column;
+}
+
+.at-right .wardrobe {
+  flex: 1;
+  min-height: 0;
+}
+
+.w-card .del {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--err);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Рисование */
+.draw-stage {
+  position: relative;
+  height: min(74vh, 640px);
+  aspect-ratio: 1 / 2;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #EEDFD8;
+  touch-action: none;
+}
+
+.draw-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .35;
+  pointer-events: none;
+}
+
+.draw-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tools .row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.swatches button {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #DDD;
+  cursor: pointer;
+}
+
+.swatches button.active {
+  box-shadow: 0 0 0 3px var(--rose);
+}
+
+.tool-btn.active {
+  background: var(--rose);
+  color: #fff;
+}
+
+/* Размер кисти: подпись и ползунок в одну строку; под число всегда место на две цифры, поэтому ползунок не прыгает */
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.size-row #sizeVal {
+  display: inline-block;
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-row input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  max-width: 200px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form label.f {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13.5px;
+}
+
+.checks label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.form .err {
+  color: var(--err);
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .at-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .draw-stage {
+    height: 60vh;
+  }
+}
+
+/* Фильтры: на широком экране раскрыты всегда, на телефоне сворачиваются */
+.f-box summary {
+  list-style: none;
+  cursor: default;
+}
+
+.f-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.f-box summary h3 {
+  margin: 6px 0 calc(.4em + 9px);
+}
+
+.f-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Телефон: сверху кукла и фильтры, ниже кукла и гардероб рядом, чтобы вещь можно было дотащить пальцем */
+@media (max-width: 600px) {
+  .at-wrap {
+    margin-top: 10px;
+    padding: 0 8px 20px;
+  }
+
+  .at-tabs h1 {
+    font-size: 24px;
+    flex-basis: 100%;
+  }
+
+  .at-grid {
+    gap: 8px;
+  }
+
+  #tab-dress .at-grid {
+    --doll-h: min(56vh, 380px);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  #tab-dress .filters {
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+
+  .at-grid .filters > h3 {
+    margin: 0;
+  }
+
+  .dolls-pick {
+    flex-wrap: nowrap;
+  }
+
+  .dolls-pick .ava {
+    width: 42px;
+    height: 42px;
+  }
+
+  .f-box summary {
+    cursor: pointer;
+  }
+
+  .f-box summary h3 {
+    margin: 4px 0;
+  }
+
+  .f-box summary h3::after {
+    content: ' ▾';
+    font-size: 14px;
+  }
+
+  .f-box[open] summary h3::after {
+    content: ' ▴';
+  }
+
+  .f-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+  }
+
+  .f-body select {
+    width: 100%;
+  }
+
+  .f-body #fReset {
+    grid-column: 1 / -1;
+  }
+
+  .at-grid .doll-stage {
+    height: var(--doll-h);
+  }
+
+  .at-grid .stage-col {
+    gap: 6px;
+  }
+
+  .stage-btns {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .at-grid .keys {
+    font-size: 11.5px;
+    max-width: calc(var(--doll-h) / 2);
+    text-align: center;
+  }
+
+  .at-right {
+    height: calc(var(--doll-h) + 150px);
+    padding: 8px;
+  }
+
+  .at-right .w-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .at-right .w-tabs {
+    gap: 4px;
+  }
+
+  .at-right .w-tab {
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+
+  .draw-stage {
+    height: 56vh;
+  }
+}
+
+/* Планшет: кукла и гардероб рядом */
+@media (min-width: 601px) and (max-width: 1000px) {
+  #tab-dress .at-grid {
+    --doll-h: min(60vh, 560px);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  #tab-dress .filters {
+    grid-column: 1 / -1;
+  }
+
+  .f-body {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 8px;
+    align-items: end;
+  }
+
+  .at-grid .doll-stage {
+    height: var(--doll-h);
+  }
+
+  .at-right {
+    height: calc(var(--doll-h) + 90px);
+  }
+
+  #tab-dress .keys {
+    max-width: calc(var(--doll-h) / 2 + 40px);
+    text-align: center;
+  }
+}

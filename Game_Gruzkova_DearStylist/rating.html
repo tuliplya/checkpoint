@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dear Stylist — рейтинг</title>
+  <link rel="icon" href="assets/logo/logo.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/rating.css">
+</head>
+<body class="page-rating">
+  <header class="topbar" id="topbar"></header>
+  <main class="rating-wrap panel">
+    <div class="rating-head">
+      <h1>Рейтинг стилистов</h1>
+      <button class="btn small" id="reset">Сбросить мои результаты</button>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:13.5px">Считается лучший результат каждого игрока по каждой главе.</p>
+    <div id="table"></div>
+  </main>
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/texts.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/profile.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/pages/rating.js"></script>
+</body>
+</html>
