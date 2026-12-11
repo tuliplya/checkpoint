@@ -1,4 +1,3 @@
-/* Общие элементы интерфейса: окна, уведомления, иконки, миниатюры. */
 window.DS = window.DS || {};
 DS.ICONS = {
   home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
@@ -26,7 +25,6 @@ DS.UI = {
       /[&<>"']/g,
       c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
     ),
-  // Окно; buttons: [{text, primary, value}] → Promise со значением нажатой кнопки
   modal(html, buttons = [{ text: 'Хорошо', primary: true, value: true }], cls = '') {
     return new Promise(res => {
       const back = this.el('div', 'modal-back'),
@@ -62,7 +60,6 @@ DS.UI = {
       setTimeout(() => t.remove(), 300);
     }, ms);
   },
-  // Миниатюра: картинка 600×1200 обрезается по рамке bbox и вписывается в блок w×h
   thumb(item, w, h) {
     const d = this.el('div', 'thumb'),
       [x0, y0, x1, y1] = item.bbox || [0, 0, 600, 1200];
@@ -92,7 +89,6 @@ DS.UI = {
       col = DS.PALETTE.find(p => p.key === it.color);
     return `${it.name}\nКатегория: ${T.categories[it.cat]}\nЦвет: ${col ? col.name : it.color}\nСезон: ${it.seasons.map(s => T.seasons[s]).join(', ')}\nСтиль: ${it.styles.map(s => T.styles[s]).join(', ')}`;
   },
-  // Шапка. На узком экране (до 600px) ссылки прячутся в выпадающую панель за кнопкой-бургером
   topbar(active) {
     const p = DS.Profile.active();
     return `<a class="logo" href="index.html"><img src="assets/logo/logo.png" alt=""><span>Dear Stylist</span></a><div class="spacer"></div>
@@ -103,7 +99,6 @@ DS.UI = {
       <a class="btn small${active === 'atelier' ? ' primary' : ''}" href="atelier.html"${active === 'atelier' ? ' aria-current="page"' : ''}>Мастерская</a>
       <a class="btn small${active === 'rating' ? ' primary' : ''}" href="rating.html"${active === 'rating' ? ' aria-current="page"' : ''}>Рейтинг</a></nav>`;
   },
-  // Открыть/закрыть панель бургера (open не задан — переключить)
   toggleNav(open) {
     const bar = document.getElementById('topbar'),
       btn = bar && bar.querySelector('.burger');
@@ -114,10 +109,8 @@ DS.UI = {
     btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   }
 };
-// Каталог по ID
 DS.byId = id => DS.CATALOG.find(i => i.id === id) || (DS.CUSTOM || []).find(i => i.id === id);
 
-// Бургер-меню: один обработчик на документ, работает и после перерисовки шапки
 document.addEventListener('click', e => {
   if (e.target.closest('.topbar .burger')) DS.UI.toggleNav();
   else if (e.target.closest('.topnav a') || !e.target.closest('.topbar')) DS.UI.toggleNav(false);

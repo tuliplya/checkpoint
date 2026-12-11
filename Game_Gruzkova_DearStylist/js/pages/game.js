@@ -1,5 +1,3 @@
-/* Игровая страница: раунды, таймер, баллы, пауза, справка, сохранение прогресса.
-   Сама механика каждого уровня — в js/levels/levelN.js. */
 (function () {
   const UI = DS.UI,
     P = DS.Profile,
@@ -10,7 +8,6 @@
   const ROMAN = ['', 'I', 'II', 'III'],
     ROUNDS = 5;
 
-  // Без профиля и на закрытую главу попасть нельзя (кроме демо-режима)
   if (!demo && !P.active()) {
     location.href = 'index.html';
     return;
@@ -57,7 +54,6 @@
       $('score').innerHTML =
         this.total() + (this.penalty ? `<span class="pen">−${this.penalty}</span>` : '');
     },
-    // Таймер. memo = отсчёт запоминания (уровень 2): краснеет на последних 2 секундах
     startTimer(sec, onEnd, memo = false) {
       if (this.timer) this.timer.stop();
       const box = $('timer');
@@ -96,7 +92,6 @@
       this.hud();
       this.mod = DS.Levels[level].start(this, this.round);
     },
-    // Конец раунда: res = { ok, score, title, lines: [[текст, баллы]], html, node }
     async finishRound(res) {
       if (!this.active) return;
       this.active = false;
@@ -106,7 +101,6 @@
       this.penalty = 0;
       if (!demo) {
         P.setProgress(level, { results: this.results });
-        // 3 успешных раунда: глава засчитана сразу, следующая открывается, даже если выйти в меню до конца
         const succ = this.results.filter(r => r.ok).length;
         if (succ === 3) {
           P.saveLevelResult(level, { score: this.total(), successes: succ, passed: true });
@@ -219,7 +213,6 @@
     }
   }
 
-  // Кнопки панели и клавиши
   $('btnPause').onclick = () => (G.paused ? G.resume() : G.pause());
   $('btnHelp').onclick = () => G.help();
   $('btnHint').onclick = () => G.active && G.mod && G.mod.hint && G.mod.hint();
@@ -249,7 +242,6 @@
     }
   });
 
-  // Вступление к главе и продолжение сохранённой игры
   (async function intro() {
     G.hud();
     const I = DS.TEXT.intros[level],

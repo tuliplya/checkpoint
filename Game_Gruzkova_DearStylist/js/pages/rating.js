@@ -1,4 +1,3 @@
-/* Таблица рейтинга: строится заново из профилей в localStorage. */
 (function () {
   const UI = DS.UI,
     P = DS.Profile;

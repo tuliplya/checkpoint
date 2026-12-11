@@ -1,4 +1,3 @@
-/* Профили игроков, прогресс и лучшие результаты. */
 window.DS = window.DS || {};
 DS.Profile = {
   norm: nick => nick.trim().toLowerCase(),
@@ -54,7 +53,6 @@ DS.Profile = {
     const a = this.active();
     return !!(a && a.best[level - 1] && a.best[level - 1].passed);
   },
-  // Лучшая попытка: пройденная важнее непройденной, затем больше баллов
   saveLevelResult(level, res) {
     let improved = false;
     const saved = this.update(pr => {
@@ -84,7 +82,6 @@ DS.Profile = {
     delete pg[DS.Store.get('active')];
     DS.Store.set('progress', pg);
   },
-  // Незаконченный уровень: номер раунда и результаты сыгранных раундов
   getProgress(level) {
     const pg = DS.Store.get('progress', {});
     const m = pg[DS.Store.get('active')] || {};

@@ -1,4 +1,3 @@
-/* Таймер раунда с паузой. Считает по реальному времени, поэтому не «плывёт» при подтормаживании страницы. */
 window.DS = window.DS || {};
 DS.Timer = class {
   constructor(seconds, onTick, onEnd) {

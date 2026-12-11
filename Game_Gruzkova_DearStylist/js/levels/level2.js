@@ -1,4 +1,3 @@
-/* Уровень 2 «Модная память»: эскиз на несколько секунд, занавес, повторить образ по памяти. */
 DS.Levels[2] = {
   start(G, r) {
     const UI = DS.UI,
@@ -6,7 +5,6 @@ DS.Levels[2] = {
       data = DS.Gen.sketchRound(r);
     let phase = 'memo';
 
-    // Слева: подсказки по фазам
     const info = UI.el(
       'div',
       'panel',
@@ -15,7 +13,6 @@ DS.Levels[2] = {
     );
     G.left.appendChild(info);
 
-    // В центре: кукла, поверх неё эскиз и занавес
     const box = UI.el('div', 'stage-box memo-wrap');
     G.center.appendChild(box);
     const doll = new DS.Dressup(box, {
@@ -33,7 +30,6 @@ DS.Levels[2] = {
     btn.disabled = true;
     G.center.appendChild(btn);
 
-    // Справа: гардероб под занавесом
     G.right.appendChild(UI.el('h3', '', 'Гардероб'));
     const wbox = UI.el('div', 'memo-wrap');
     wbox.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column';
@@ -45,7 +41,6 @@ DS.Levels[2] = {
     const curt2 = UI.el('div', 'curtains', '<div class="c l"></div><div class="c r"></div>');
     wbox.appendChild(curt2);
 
-    // Фаза игры: эскиз исчезает, занавес открывается
     const play = () => {
       phase = 'play';
       sk.classList.add('gone');
@@ -59,7 +54,6 @@ DS.Levels[2] = {
     };
     G.startTimer(L.memo[r], play, true);
 
-    // Одна проверка: сравнение по ID вещей
     const check = left => {
       if (phase !== 'play') return;
       phase = 'done';

@@ -1,7 +1,5 @@
-/* Проверка образа: полнота, общий сезон, условия клиентки. */
 window.DS = window.DS || {};
 DS.Rules = {
-  // Полный образ: верх + низ или платье (верхняя одежда по желанию)
   complete: items =>
     items.some(i => i.cat === 'dress') ||
     (items.some(i => i.cat === 'top') && items.some(i => i.cat === 'bottom')),
@@ -37,7 +35,6 @@ DS.Rules = {
     }
     return false;
   },
-  // Полная проверка: что выполнено и что нет (для ответа клиентки и для частичных баллов)
   evaluate(items, conds) {
     const results = conds.map(c => ({ cond: c, ok: this.check(items, c) }));
     const complete = this.complete(items),
@@ -59,7 +56,6 @@ DS.Rules = {
       problems
     };
   },
-  // Явное нарушение одной вещью (для уровня 3, где пойманная вещь сразу надевается)
   violation(item, conds) {
     return (
       conds.find(
@@ -74,14 +70,12 @@ DS.Rules = {
   text: c => DS.TEXT.short[c.type](c.value)
 };
 
-/* Баллы: 100 / 150 / 200 за успешный раунд + 1 за каждую оставшуюся секунду − штрафы. */
 DS.Score = {
   BASE: { 1: 100, 2: 150, 3: 200 },
   PENALTY: 10,
   success(level, secondsLeft, penalty) {
     return Math.max(0, this.BASE[level] + Math.ceil(secondsLeft) - penalty);
   },
-  // Время вышло: часть базовых баллов за выполненное; если образ неполный или вещи из разных сезонов, не больше половины
   partial(level, fraction, capped, penalty) {
     const f = capped ? Math.min(fraction, 0.5) : fraction;
     return Math.max(0, Math.round(this.BASE[level] * f) - penalty);

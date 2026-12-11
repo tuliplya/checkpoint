@@ -1,4 +1,3 @@
-/* ===== Игровая страница ===== */
 body.page-game {
   --stage-h: min(640px, calc(100vh - 150px));
   --page-bg: url(../assets/backgrounds/pages/bg-level1.webp);
@@ -22,7 +21,6 @@ body.dragging, body.dragging * {
   user-select: none;
 }
 
-/* Верхняя панель: меню, раунд, медальоны, баллы, таймер */
 .hud {
   display: flex;
   align-items: center;
@@ -160,7 +158,6 @@ body.dragging, body.dragging * {
   border-color: var(--rose);
 }
 
-/* Поле: слева письмо/эскиз/условия, в центре кукла, справа гардероб */
 .field {
   flex: 1;
   min-height: 0;
@@ -258,7 +255,6 @@ body.dragging, body.dragging * {
   animation: shake .3s 2;
 }
 
-/* Письмо клиентки */
 .letter {
   position: relative;
   padding: 20px 22px 18px;
@@ -272,7 +268,7 @@ body.dragging, body.dragging * {
   box-shadow: 0 8px 22px rgba(110, 60, 78, .18);
   transform: rotate(-1deg);
   animation: letterIn .6s ease;
-  margin: 0 6px; /* повёрнутое письмо шире своей рамки на 2–3 px: отступ даёт место уголкам, чтобы не было полосы прокрутки */
+  margin: 0 6px;
 }
 
 .letter::before {
@@ -359,7 +355,6 @@ body.dragging, body.dragging * {
   color: var(--err);
 }
 
-/* Условия уровня 3 */
 .conds {
   list-style: none;
   margin: 0;
@@ -396,7 +391,6 @@ body.dragging, body.dragging * {
   color: var(--ok);
 }
 
-/* Гардероб */
 .wardrobe {
   display: flex;
   flex-direction: column;
@@ -508,7 +502,6 @@ body.dragging, body.dragging * {
   cursor: not-allowed;
 }
 
-/* Пауза */
 .pause-cover {
   position: fixed;
   inset: 0;
@@ -523,7 +516,6 @@ body.dragging, body.dragging * {
   font-size: 40px;
 }
 
-/* Уровень 2: эскиз и занавес */
 .sketch-paper {
   position: absolute;
   inset: 0;
@@ -576,8 +568,6 @@ body.dragging, body.dragging * {
   overflow: hidden;
 }
 
-/* Половина шторы: слева на картинке 15% прозрачного поля (наконечник карниза, кисть),
-   поэтому створка шире и сдвинута за край: ткань покрывает 0–51%, створки заходят друг на друга на 2%. */
 .curtains .c {
   position: absolute;
   top: 0;
@@ -637,7 +627,6 @@ body.dragging, body.dragging * {
   border: 1px solid #E9DCCB;
 }
 
-/* Уровень 3: рейл */
 .rail-wrap {
   padding: 0 20px 14px;
 }
@@ -738,7 +727,6 @@ body.dragging, body.dragging * {
   padding: 0 5px;
 }
 
-/* Итоги */
 .result-head {
   text-align: center;
 }
@@ -792,7 +780,6 @@ body.dragging, body.dragging * {
     overflow: auto;
   }
 
-  /* Письмо/условия сверху во всю ширину, ниже кукла и гардероб рядом: вещь можно дотащить, не прокручивая страницу */
   body.page-game, body.page-game.lv3 {
     --stage-h: min(60vh, 560px);
   }
@@ -898,7 +885,6 @@ body.dragging, body.dragging * {
   }
 }
 
-/* Кнопки рейла удерживают пальцем: без выделения текста и контекстного меню */
 .rail-controls .btn {
   touch-action: manipulation;
   user-select: none;

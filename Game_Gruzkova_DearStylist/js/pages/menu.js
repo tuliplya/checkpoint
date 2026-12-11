@@ -1,4 +1,3 @@
-/* Главное меню: вход по никнейму, главы, правила, демо-режим. */
 (function () {
   const UI = DS.UI,
     P = DS.Profile,
@@ -52,7 +51,6 @@
     };
     document.getElementById('enter').onclick = () => go(n => P.login(n));
     document.getElementById('reg').onclick = () => go(n => P.register(n));
-    // Enter: войти, если такой игрок есть, иначе зарегистрировать
     inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') go(n => (P.all()[P.norm(n)] ? P.login(n) : P.register(n)));
     });
@@ -70,7 +68,6 @@
   function medals(level) {
     const pr = P.getProgress(level),
       best = P.active().best[level];
-    // нет незаконченной игры: показываем лучшую попытку (золотые = успешные раунды)
     if (!pr && best)
       return Array.from(
         { length: 5 },

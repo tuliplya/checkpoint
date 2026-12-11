@@ -1,4 +1,3 @@
-/* Уровень 3 «Модный марафон»: вещи едут по рейлу справа налево, рамка ловит их пробелом. */
 DS.Levels[3] = {
   start(G, r) {
     const UI = DS.UI,
@@ -12,7 +11,6 @@ DS.Levels[3] = {
       FRAME_SPEED = 520;
     let running = true;
 
-    // Слева: условия, которые отмечаются по ходу игры
     const panel = UI.el('div', 'panel');
     panel.innerHTML = `<div class="client"></div><h3 style="margin-top:8px">Образ для выхода</h3><ul class="conds"></ul>
       <p style="font-size:13px;color:var(--muted);margin:10px 0 0">А ещё образ должен быть полным и одного сезона.</p>
@@ -37,7 +35,6 @@ DS.Levels[3] = {
     extra.forEach(li => list.appendChild(li));
     G.left.appendChild(panel);
 
-    // Справа вместо гардероба — управление (вещи едут по рейлу внизу)
     G.right.innerHTML = `<h3>Управление</h3><ul class="intro-controls keys" style="font-size:14px">
       <li><kbd>←</kbd> <kbd>→</kbd> двигают рамку</li><li><kbd>Пробел</kbd> ловит вещь в рамке</li>
       <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> снимают верх, низ, платье, верхнюю одежду</li>
@@ -52,7 +49,6 @@ DS.Levels[3] = {
       }
     });
 
-    // Рейл
     G.bottom.classList.remove('hidden');
     const rail = UI.el('div', 'rail'),
       frame = UI.el('div', 'rail-frame');
@@ -80,7 +76,6 @@ DS.Levels[3] = {
     const railW = () => rail.clientWidth;
     let fx = (railW() - FW) / 2;
 
-    // Карточки на рейле: очередь по кругу
     const cards = [];
     const spacing = () => Math.max(CW + GAP, (railW() + CW) / Math.max(1, cards.length));
     const makeCard = (item, x) => {
@@ -142,7 +137,6 @@ DS.Levels[3] = {
       doll.wear(best.item);
     }
 
-    // Клавиши
     const keys = { left: false, right: false };
     const onKey = e => {
       if (document.querySelector('.modal-back') || G.paused || !running) return;
@@ -161,7 +155,6 @@ DS.Levels[3] = {
     document.addEventListener('keydown', onKey);
     document.addEventListener('keyup', onKey);
 
-    // Анимация движения (requestAnimationFrame)
     let last = performance.now(),
       raf;
     const loop = now => {

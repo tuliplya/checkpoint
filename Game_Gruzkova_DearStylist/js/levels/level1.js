@@ -1,8 +1,5 @@
-/* Уровень 1 «Работа стилиста»: письмо с пожеланиями, перетаскивание вещей, проверка «Показать клиенту». */
 window.DS = window.DS || {};
 DS.Levels = DS.Levels || {};
-// Аватар клиентки: лицо куклы в кружке. d.face = [x, y, сторона] — квадрат вокруг лица в координатах картинки 600×1200.
-// Размер и сдвиг фона задаются в процентах, поэтому лицо остаётся по центру при любом размере кружка и рамке.
 DS.avatar = (dollId, size = 52) => {
   const d = DS.DOLLS.find(x => x.id === dollId),
     [x, y, a] = d.face || [186, 48, 228];
@@ -26,7 +23,6 @@ DS.Levels[1] = {
       letter = DS.Gen.letter(data.conds, data.dollId);
     let changed = true;
 
-    // Письмо и ответ клиентки
     const client = UI.el('div', 'client');
     client.append(
       DS.avatar(data.dollId),
@@ -40,7 +36,6 @@ DS.Levels[1] = {
     const reply = UI.el('div', 'hidden');
     G.left.append(client, paper, reply);
 
-    // Кукла и кнопка проверки
     const box = UI.el('div', 'stage-box');
     G.center.appendChild(box);
     const doll = new DS.Dressup(box, {
@@ -55,7 +50,6 @@ DS.Levels[1] = {
     const btn = UI.el('button', 'btn primary', 'Показать клиенту');
     G.center.appendChild(btn);
 
-    // Гардероб
     G.right.appendChild(UI.el('h3', '', 'Гардероб'));
     const ward = new DS.Wardrobe(G.right, data.items, {
       dropTarget: () => doll.el,

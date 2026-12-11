@@ -1,7 +1,5 @@
-/* Одевание куклы: слои, замена вещей, снятие, перетаскивание, гардероб. */
 window.DS = window.DS || {};
 DS.CATS = ['top', 'bottom', 'dress', 'outerwear'];
-// Порядок слоёв: кукла(1) → низ(2) → верх/платье(3) → верхняя одежда(4)
 DS.LAYER_Z = { bottom: 2, top: 3, dress: 3, outerwear: 4 };
 
 DS.Dressup = class {
@@ -31,7 +29,6 @@ DS.Dressup = class {
     this.dollImg.src = DS.DOLLS.find(d => d.id === id).img;
   }
 
-  // Надеть вещь. Возвращает список снятых вещей (заменённые)
   wear(item) {
     const off = [];
     const drop = c => {
@@ -89,12 +86,10 @@ DS.Dressup = class {
         img.classList.add('pop');
       }
     });
-    // Под верхней одеждой видно только то, что выглядывает у горловины и ниже подола
     const clip = this.worn.outerwear && this.worn.outerwear.clip;
     ['top', 'dress'].forEach(c => (this.layers[c].style.clipPath = clip || ''));
   }
 
-  // Какая надетая вещь под курсором (по заранее посчитанным рамкам, сверху вниз)
   hitTest(clientX, clientY) {
     const r = this.el.getBoundingClientRect();
     const x = ((clientX - r.left) / r.width) * 600,
@@ -108,7 +103,6 @@ DS.Dressup = class {
     return null;
   }
 
-  // Двойной клик снимает вещь; перетаскивание вещи с куклы наружу тоже снимает
   bindRemove() {
     this.el.addEventListener('dblclick', e => {
       if (this.locked) return;
@@ -132,8 +126,6 @@ DS.Dressup = class {
   }
 };
 
-/* Перетаскивание указателем (мышь и палец). Перенос начинается, только если указатель сдвинулся на 6px,
-   поэтому обычный и двойной клик работают как раньше. */
 DS.Drag = {
   start(e, item, { targets = [], onDrop, stage, onTap }) {
     const sx = e.clientX,
@@ -167,7 +159,6 @@ DS.Drag = {
       document.removeEventListener('pointerup', up);
       document.removeEventListener('pointercancel', cancel);
     };
-    // Палец начал прокрутку списка: перенос отменяется
     const cancel = () => {
       stop();
       if (ghost) {
@@ -178,7 +169,6 @@ DS.Drag = {
     };
     const up = ev => {
       stop();
-      // На сенсорном экране короткое касание вещи надевает её (мышью по-прежнему только перетаскивание)
       if (!ghost) {
         if (onTap && ev.pointerType !== 'mouse') onTap();
         return;
@@ -203,7 +193,6 @@ DS.Drag = {
   }
 };
 
-/* Гардероб: вкладки по категориям и карточки вещей. Создаётся динамически из списка вещей. */
 DS.Wardrobe = class {
   constructor(host, items, opts = {}) {
     this.host = host;
@@ -251,12 +240,10 @@ DS.Wardrobe = class {
     shown.forEach((it, idx) => {
       const card = DS.UI.el('div', 'w-card');
       card.dataset.id = it.id;
-      // характеристики (цвет, сезон, стиль) показываются только в мастерской: в игре их нужно угадать по логике
       if (this.opts.showInfo) card.title = DS.UI.itemTitle(it);
       card.style.animationDelay = idx * 0.03 + 's';
       card.appendChild(DS.UI.thumb(it, 84, 96));
       const col = DS.PALETTE.find(p => p.key === it.color);
-      // название вещи — тоже подсказка, поэтому в уровнях карточка показывает только картинку
       if (this.opts.showInfo)
         card.appendChild(
           DS.UI.el(

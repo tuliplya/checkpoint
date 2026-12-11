@@ -1,4 +1,3 @@
-/* Мастерская: свободное одевание с фильтрами и рисование своей одежды на canvas. */
 (function () {
   const UI = DS.UI,
     T = DS.TEXT,
@@ -10,7 +9,6 @@
   const loadOwn = () => (key ? DS.Store.get('custom_' + key, []) : []);
   DS.CUSTOM = loadOwn();
 
-  // Вкладки
   document.querySelectorAll('[data-tab]').forEach(
     b =>
       (b.onclick = () => {
@@ -22,7 +20,6 @@
       })
   );
 
-  // ===== Одевание =====
   const opt = (obj, all) =>
     `<option value="">${all}</option>` +
     Object.entries(obj)
@@ -45,7 +42,6 @@
     <aside class="panel at-right"><div class="coll-tabs"><button class="w-tab active" data-c="main">Коллекция</button><button class="w-tab" data-c="own">Мои вещи</button></div><div id="ward" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></aside>
   </div>`;
 
-  // Телефон: фильтры свёрнуты, чтобы кукла и гардероб помещались на экране; на широком экране всегда открыты
   const narrow = matchMedia('(max-width: 600px)');
   $('fBox').open = !narrow.matches;
   $('fBox')
@@ -148,7 +144,6 @@
   };
   refresh();
 
-  // Скачивание образа: рисуем слои на canvas из встроенных data URL (так работает и при запуске с диска)
   const loadImg = src =>
     new Promise((res, rej) => {
       const im = new Image();
@@ -198,7 +193,6 @@
     }
   };
 
-  // ===== Рисование =====
   const chk = (name, obj, type = 'checkbox') =>
     Object.entries(obj)
       .map(([k, v]) => `<label><input type="${type}" name="${name}" value="${k}">${v}</label>`)
@@ -330,7 +324,6 @@
     }
   };
 
-  // Рамка нарисованного (по прозрачности) — для миниатюр и двойного клика по кукле
   function bbox() {
     const d = ctx.getImageData(0, 0, 600, 1200).data;
     let x0 = 600,

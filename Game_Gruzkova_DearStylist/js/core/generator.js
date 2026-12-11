@@ -1,9 +1,5 @@
-/* Генератор заданий. Каждый раз задание новое, но всегда решаемое:
-   условия берутся из случайного «правильного» образа, а потом перебором проверяется,
-   сколько решений есть среди вещей раунда. */
 window.DS = window.DS || {};
 DS.Gen = {
-  // Параметры раундов по ТЗ: время, число вещей, число условий, скорость и т.д.
   LEVELS: {
     1: { time: [60, 55, 50, 45, 40], items: [8, 10, 12, 14, 16], conds: [1, 1, 2, 2, 3] },
     2: {
@@ -25,7 +21,6 @@ DS.Gen = {
     return m;
   },
 
-  // Все образы из набора вещей: верх+низ или платье, с верхней одеждой или без, сезон общий
   outfits(pool) {
     const m = this.byCat(pool),
       bases = [],
@@ -47,7 +42,6 @@ DS.Gen = {
     return this.outfits(pool).filter(o => DS.Rules.evaluate(o, conds).done);
   },
 
-  // Возможные условия, которые выполняет образ target
   candidates(target, pool) {
     const R = DS.Rules,
       c = [],
@@ -68,7 +62,6 @@ DS.Gen = {
     });
     return c;
   },
-  // Случайный выбор n условий разных типов с учётом весов
   pickConds(cands, n) {
     const res = [],
       used = new Set();
@@ -93,7 +86,6 @@ DS.Gen = {
     return res;
   },
 
-  // Уровни 1 и 3: условия + набор вещей, где решений не меньше minSol
   condRound(level, r, minSol, pool = DS.CATALOG) {
     const L = this.LEVELS[level],
       n = L.conds[r],
@@ -101,10 +93,10 @@ DS.Gen = {
       all = this.outfits(pool);
     for (let attempt = 0; attempt < 300; attempt++) {
       let target = DS.UI.pick(all);
-      if (target.length > 2 && Math.random() < 0.5) continue; // верхняя одежда примерно в трети заданий
+      if (target.length > 2 && Math.random() < 0.5) continue;
       const conds = this.pickConds(this.candidates(target, pool), n);
       const sols = all.filter(o => DS.Rules.evaluate(o, conds).done);
-      if (sols.length < minSol || sols.length > 140) continue; // слишком «узкие» и слишком «широкие» задания не берём
+      if (sols.length < minSol || sols.length > 140) continue;
       const chosen = new Map(target.map(i => [i.id, i]));
       if (minSol > 1) {
         const other = DS.UI.shuffle(sols).find(o => o.some(i => !chosen.has(i.id)));
@@ -112,7 +104,6 @@ DS.Gen = {
         other.forEach(i => chosen.set(i.id, i));
       }
       if (chosen.size > N) continue;
-      // Добор: вещи, нарушающие условия, и случайные вещи, чтобы было из чего выбирать
       const rest = DS.UI.shuffle(pool.filter(i => !chosen.has(i.id)));
       const bad = rest.filter(i => DS.Rules.violation(i, conds));
       for (const i of bad.slice(0, Math.ceil((N - chosen.size) / 2))) chosen.set(i.id, i);
@@ -131,7 +122,6 @@ DS.Gen = {
         dollId: DS.UI.pick(DS.DOLLS).id
       };
     }
-    // запасной вариант (на практике не встречается): одно условие на сезон
     const t = DS.UI.pick(all);
     const conds = [{ type: 'season', value: DS.Rules.commonSeasons(t)[0] }];
     return {
@@ -143,7 +133,6 @@ DS.Gen = {
     };
   },
 
-  // Уровень 2: эскиз из 1–3 вещей и гардероб с похожими вещами
   sketchRound(r, pool = DS.CATALOG) {
     const L = this.LEVELS[2],
       size = DS.UI.pick(L.size[r]),
@@ -152,7 +141,6 @@ DS.Gen = {
     const fits = all.filter(o => o.length === size);
     const sketch = DS.UI.pick(fits);
     const ids = new Set(sketch.map(i => i.id));
-    // сначала вещи тех же категорий (чтобы было из чего путать), потом любые
     const cats = new Set(
       sketch
         .map(i => i.cat)
@@ -164,7 +152,6 @@ DS.Gen = {
     return { sketch, items: DS.UI.shuffle(items), dollId: DS.UI.pick(DS.DOLLS).id };
   },
 
-  // Письмо клиентки для уровня 1
   letter(conds, dollId) {
     const T = DS.TEXT,
       U = DS.UI,
