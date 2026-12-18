@@ -110,7 +110,6 @@ function createQuestion(pos) {
     head.type = 'button';
 
     const mark = create('span', 'q-mark');
-    mark.setAttribute('aria-hidden', 'true');
 
     head.append(
         create('span', 'q-num', (pos + 1) + '.'),   
