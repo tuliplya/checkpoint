@@ -1,4 +1,3 @@
-/* Checkpoint: фильтр, сортировка, выбор игры, кнопка «Наверх» */
 (function () {
     "use strict";
 
@@ -33,7 +32,6 @@
                 buttons.forEach(function (b) {
                     var active = b === btn;
                     b.classList.toggle("is-active", active);
-                    b.setAttribute("aria-pressed", String(active));
                 });
             });
         });
@@ -74,7 +72,6 @@
                     sortButtons.forEach(function (b) {
                         var active = b === btn;
                         b.classList.toggle("is-active", active);
-                        b.setAttribute("aria-pressed", String(active));
                     });
                 });
             });
